@@ -1,0 +1,87 @@
+// Mobile & Narrow Viewport Refinements
+
+@media (max-width: 960px) {
+  .mako-party-hud {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 10px 12px;
+
+    &__meta {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      padding-left: 0;
+      padding-top: 8px;
+      border-left: 0;
+      border-top: 2px solid rgb(236 238 242 / 0.25);
+    }
+  }
+}
+
+@media (max-width: 767px) {
+  .d-header-wrap {
+    padding: 4px 4px 0;
+  }
+
+  .d-header {
+    .title #site-text-logo {
+      font-size: 22px;
+    }
+
+    .mako-config-trigger__label {
+      display: none;
+    }
+  }
+
+  #main-outlet-wrapper {
+    padding-inline: 6px;
+  }
+
+  .mako-party-hud__gauges {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .mako-party-hud__gauge--limit {
+    grid-column: 1 / -1;
+  }
+
+  .topic-list .topic-list-item td.main-link {
+    padding-left: 12px !important;
+
+    &::before {
+      display: none;
+    }
+
+    a.title {
+      font-size: 20px;
+    }
+  }
+
+  .topic-post > article.boxed {
+    padding: 12px;
+
+    .topic-avatar {
+      width: 44px;
+
+      img.avatar {
+        width: 38px;
+        height: 38px;
+      }
+    }
+
+    .topic-body {
+      width: calc(100% - 44px);
+      padding-left: 10px;
+    }
+  }
+
+  #topic-title h1 {
+    font-size: 25px;
+  }
+
+  .nav-pills > li > a,
+  .nav-pills > li > button {
+    padding: 4px 10px 4px 26px !important;
+    font-size: 19px;
+  }
+}

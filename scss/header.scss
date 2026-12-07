@@ -1,0 +1,357 @@
+// Top FF7 Command Window Header + FF7 CONFIG Popover Menu
+
+.d-header-wrap {
+  padding: 6px 10px 0;
+  background: transparent;
+}
+
+.d-header {
+  @include mako-window(0);
+  height: 60px;
+  min-height: 60px;
+  max-height: 60px;
+  border-radius: var(--mako-radius);
+  box-shadow:
+    inset 0 0 0 1px var(--mako-border-mid),
+    inset 0 0 0 2px var(--mako-border-inner),
+    inset 0 0 0 3px var(--mako-border-shadow),
+    0 0 0 1px var(--mako-border-slope),
+    0 0 0 2px var(--mako-border-outer),
+    0 6px 16px rgb(0 0 0 / 0.85);
+
+  .wrap {
+    max-width: 100%;
+    padding-inline: 14px;
+  }
+
+  .contents {
+    align-items: center;
+  }
+
+  // Site Title / Brand with glowing Materia Orb emblem
+  .title {
+    a {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--mako-ink);
+      text-decoration: none;
+
+      &:hover {
+        color: var(--mako-ink-label-hi);
+      }
+    }
+
+    #site-text-logo {
+      font-family: var(--mako-font);
+      font-size: 28px;
+      font-weight: 400;
+      letter-spacing: 0.03em;
+      color: var(--mako-ink);
+      text-shadow: 2px 2px 0 #000000;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+
+      &::before {
+        content: "";
+        display: inline-block;
+        width: 20px;
+        height: 20px;
+        background-image: var(--mako-orb-magic-url);
+        background-repeat: no-repeat;
+        background-size: contain;
+        image-rendering: pixelated;
+        filter: drop-shadow(0 0 6px rgb(92 228 108 / 0.65)) drop-shadow(2px 2px 0 #000000);
+        flex-shrink: 0;
+      }
+    }
+  }
+
+  // Extra topic title displayed in header when scrolled into a topic
+  .extra-info-wrapper {
+    .topic-link {
+      font-family: var(--mako-font);
+      font-size: 22px;
+      color: var(--mako-ink);
+      text-shadow: var(--mako-text-shadow);
+    }
+  }
+
+  // Header action icons
+  .d-header-icons {
+    gap: 4px;
+    align-items: center;
+
+    .icon {
+      border-radius: 4px;
+      border: 1px solid transparent;
+      color: var(--mako-ink);
+
+      .d-icon {
+        color: var(--mako-ink);
+      }
+
+      &:hover,
+      &:focus-visible {
+        background: rgb(255 255 255 / 0.12);
+        border-color: rgb(236 238 242 / 0.4);
+
+        .d-icon {
+          color: var(--mako-ink-label-hi);
+        }
+      }
+    }
+
+    .active .icon {
+      background: rgb(255 255 255 / 0.16);
+      border-color: var(--mako-ink-label);
+
+      .d-icon {
+        color: var(--mako-ink-label-hi);
+      }
+    }
+
+    .badge-notification {
+      @include mako-num(9px);
+      background: var(--mako-ink-red);
+      color: #ffffff;
+      border: 1px solid #ffffff;
+      border-radius: 3px;
+      padding: 2px 4px;
+    }
+
+    .badge-notification.unread-notifications {
+      background: var(--mako-ink-label);
+      color: #000000;
+      text-shadow: none;
+    }
+  }
+
+  // Header login / sign up buttons
+  .auth-buttons {
+    gap: 8px;
+
+    .login-button,
+    .sign-up-button {
+      padding: 4px 12px;
+      font-size: 19px;
+    }
+
+    .login-button {
+      padding-left: 32px;
+    }
+  }
+
+  // Header hamburger sidebar toggle
+  .header-sidebar-toggle button {
+    border-radius: 4px;
+
+    .d-icon {
+      color: var(--mako-ink-label);
+    }
+
+    &:hover {
+      background: rgb(255 255 255 / 0.12);
+
+      .d-icon {
+        color: var(--mako-ink-label-hi);
+      }
+    }
+  }
+}
+
+// Header inline search field (when search_experience == search_field)
+.floating-search-input {
+  .search-banner-inner.wrap .search-menu .search-input {
+    @include mako-recessed;
+    border-color: #6462c4;
+    padding: 2px 8px;
+
+    input#icon-search-input {
+      background: transparent;
+      border: 0;
+      font-size: 19px;
+      color: var(--mako-ink);
+    }
+  }
+}
+
+// ---------- Custom FF7 Header CONFIG Trigger & Popover Menu ----------
+.mako-config-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 2.2857em;
+  padding: 0 9px !important;
+  background: transparent;
+  border: 1px solid rgb(236 238 242 / 0.28) !important;
+  border-radius: 4px !important;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible,
+  &[aria-expanded="true"] {
+    background: rgb(255 255 255 / 0.12) !important;
+    border-color: var(--mako-ink-label) !important;
+  }
+
+  &__orb {
+    width: 17px;
+    height: 17px;
+    background-image: var(--mako-orb-command-url);
+    background-size: contain;
+    background-repeat: no-repeat;
+    image-rendering: pixelated;
+    flex-shrink: 0;
+    filter: drop-shadow(0 0 4px rgb(240 228 66 / 0.6)) drop-shadow(1px 1px 0 #000000);
+  }
+
+  &__label {
+    @include mako-pixel-label(10px);
+    color: var(--mako-ink);
+    line-height: 1;
+  }
+}
+
+// Inside the FF7 CONFIG Floating Menu
+.fk-d-menu.mako-config-menu-content {
+  z-index: 1050 !important;
+  width: 304px !important;
+  max-width: calc(100vw - 24px) !important;
+
+  .fk-d-menu__inner-content {
+    @include mako-window(12px 14px);
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+  }
+}
+
+.mako-config-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  box-sizing: border-box;
+  font-family: var(--mako-font);
+  color: var(--mako-ink);
+  text-shadow: var(--mako-text-shadow);
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid rgb(236 238 242 / 0.35);
+  }
+
+  &__title {
+    @include mako-pixel-label(12px);
+    margin: 0;
+  }
+
+  &__tag {
+    @include mako-num(9px);
+    color: var(--mako-ink-yellow);
+  }
+
+  &__section-label {
+    @include mako-pixel-label(10px);
+    margin-bottom: 4px;
+    display: block;
+  }
+
+  &__themes {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  &__theme-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 3px 8px 3px 34px;
+    background: transparent;
+    border: 0;
+    font-family: var(--mako-font);
+    font-size: 20px;
+    line-height: 1.1;
+    color: var(--mako-ink-muted);
+    text-shadow: var(--mako-text-shadow-sm);
+    text-align: left;
+    cursor: pointer;
+
+    @include mako-hand-cursor(2px, 28px, 18px);
+
+    &:hover,
+    &:focus-visible {
+      background: rgb(255 255 255 / 0.08);
+      color: var(--mako-ink);
+
+      &::before {
+        opacity: 1;
+      }
+    }
+
+    &[data-active="true"] {
+      color: var(--mako-ink);
+
+      &::before {
+        opacity: 1;
+        animation: mako-cursor-bob 0.8s steps(2, end) infinite;
+      }
+    }
+  }
+
+  &__swatch {
+    width: 18px;
+    height: 14px;
+    border: 1.5px solid var(--mako-border-light);
+    border-radius: 3px;
+    box-shadow: 0 0 0 1px #000000;
+    flex-shrink: 0;
+
+    &--classic { background: linear-gradient(153deg, #0000b0, #000020); }
+    &--mako { background: linear-gradient(153deg, #007458, #001812); }
+    &--crimson { background: linear-gradient(153deg, #941628, #20040a); }
+    &--amethyst { background: linear-gradient(153deg, #5c1c94, #120424); }
+    &--midnight { background: linear-gradient(153deg, #242636, #06070c); }
+    &--gold { background: linear-gradient(153deg, #8a6410, #1e1402); }
+  }
+
+  &__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 4px;
+  }
+
+  &__switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: transparent;
+    border: 0;
+    padding: 2px 4px;
+    font-family: var(--mako-font);
+    font-size: 20px;
+    color: var(--mako-ink-muted);
+    text-shadow: var(--mako-text-shadow-sm);
+    cursor: pointer;
+
+    .is-selected {
+      color: var(--mako-ink-yellow);
+      border-bottom: 2px solid var(--mako-ink-label);
+    }
+
+    &:hover {
+      background: rgb(255 255 255 / 0.08);
+    }
+  }
+}

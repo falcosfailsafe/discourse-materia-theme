@@ -1,0 +1,152 @@
+// Left Docked FF7 Command Menu Sidebar
+
+.sidebar-wrapper {
+  box-sizing: border-box;
+  background: transparent !important;
+  border-right: 0 !important;
+  padding: 12px 0 12px 0;
+  box-shadow: none !important;
+}
+
+.sidebar-container {
+  @include mako-window(0);
+  border-radius: var(--mako-radius);
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-sections {
+  padding: 10px 8px 16px 6px;
+  scrollbar-color: rgb(236 238 242 / 0.4) transparent;
+}
+
+.sidebar-section-wrapper {
+  border-bottom: 0 !important;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  position: relative;
+
+  &:not(:last-child)::after {
+    content: "";
+    display: block;
+    margin: 8px 4px 0;
+    height: 3px;
+    background: linear-gradient(to bottom, #181828 0%, #c8ccd8 45%, #363862 100%);
+    opacity: 0.65;
+  }
+}
+
+.sidebar-section-header-wrapper {
+  padding: 2px 6px 4px 28px !important;
+
+  .sidebar-section-header-text {
+    @include mako-pixel-label(11px);
+  }
+
+  .sidebar-section-header-caret .d-icon {
+    color: var(--mako-ink-label);
+  }
+
+  .sidebar-section-header-button {
+    color: var(--mako-ink-label);
+
+    &:hover {
+      background: rgb(255 255 255 / 0.1);
+    }
+  }
+}
+
+// Each sidebar menu item gets the exact PSX Gloved Hand Cursor on hover/active!
+.sidebar-section-link-wrapper {
+  margin-bottom: 1px;
+
+  .sidebar-section-link {
+    position: relative;
+    padding: 4px 10px 4px 34px !important;
+    min-height: 30px;
+    border-radius: 3px;
+    font-family: var(--mako-font);
+    font-size: 20px;
+    line-height: 1.05;
+    color: var(--mako-ink) !important;
+    text-shadow: var(--mako-text-shadow-sm);
+    background: transparent !important;
+
+    @include mako-hand-cursor(1px, 28px, 18px);
+
+    .sidebar-section-link-prefix {
+      margin-right: 7px;
+
+      &.icon .d-icon {
+        color: var(--mako-ink-label);
+        font-size: 0.8em;
+      }
+
+      // Style category color squares as glowing Materia Orbs!
+      &.span .prefix-span {
+        border-radius: 50% !important;
+        width: 11px !important;
+        height: 11px !important;
+        box-shadow:
+          inset -2px -2px 2px rgb(0 0 0 / 0.55),
+          inset 2px 2px 2px rgb(255 255 255 / 0.7),
+          0 0 0 1px #080a16;
+      }
+    }
+
+    .sidebar-section-link-content-text {
+      color: inherit;
+    }
+
+    .sidebar-section-link-content-badge {
+      @include mako-num(9px);
+      color: var(--mako-ink-yellow);
+    }
+
+    &:hover,
+    &:focus-visible {
+      background: rgb(255 255 255 / 0.09) !important;
+      color: #ffffff !important;
+
+      &::before {
+        opacity: 1;
+      }
+    }
+
+    &.active {
+      background: rgb(255 255 255 / 0.12) !important;
+      color: var(--mako-ink-label-hi) !important;
+
+      &::before {
+        opacity: 1;
+        animation: mako-cursor-bob 0.8s steps(2, end) infinite;
+      }
+
+      .sidebar-section-link-prefix.icon .d-icon {
+        color: var(--mako-ink-yellow);
+      }
+    }
+  }
+}
+
+// Sidebar footer
+.sidebar-footer-wrapper {
+  background: rgb(0 0 0 / 0.25) !important;
+  border-top: 2px solid rgb(236 238 242 / 0.35);
+
+  .sidebar-footer-container {
+    background: transparent !important;
+    padding: 6px 10px;
+
+    &::before {
+      display: none !important;
+    }
+  }
+}
+
+// Hamburger drawer panel on smaller viewports / non-sidebar mode
+.hamburger-panel .revamped.menu-panel {
+  @include mako-window(8px);
+}

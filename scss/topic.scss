@@ -1,0 +1,484 @@
+// Topic Detail View: Header Window, FF7 Dialogue Posts, Materia Syntax Highlighting, Topic Map, Timeline Scrubber
+
+// ---------- Topic Title Window ----------
+#topic-title {
+  @include mako-window(14px 18px);
+  margin: 0 0 14px 0 !important;
+  padding: 14px 18px !important;
+
+  h1 {
+    font-family: var(--mako-font);
+    font-size: 31px;
+    font-weight: 400;
+    line-height: 1.05;
+    margin: 0 0 8px;
+
+    a.fancy-title {
+      color: var(--mako-ink);
+      text-shadow: var(--mako-text-shadow);
+    }
+  }
+
+  .topic-category {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .title-wrapper {
+    width: 100%;
+  }
+}
+
+// ---------- Each Post as an FF7 Dialogue / Status Window ----------
+.topic-body,
+.topic-avatar {
+  border-top: 0 !important;
+}
+
+.topic-post {
+  margin-bottom: 12px;
+
+  > article.boxed {
+    @include mako-window(14px 18px);
+
+    .row {
+      align-items: flex-start;
+    }
+  }
+
+  // Staff / OP accent glow on the top silver edge
+  &.topic-owner > article.boxed {
+    box-shadow:
+      inset 0 0 0 1px var(--mako-border-mid),
+      inset 0 0 0 2px var(--mako-border-inner),
+      inset 0 2px 0 2px var(--mako-ink-label),
+      0 0 0 1px var(--mako-border-slope),
+      0 0 0 2px var(--mako-border-outer),
+      0 4px 14px rgb(0 0 0 / 0.8);
+  }
+
+  .topic-avatar {
+    padding-top: 2px;
+    width: 58px;
+
+    img.avatar {
+      width: 48px;
+      height: 48px;
+      border: 2px solid var(--mako-border-light);
+      border-radius: 2px !important;
+    }
+  }
+
+  .topic-body {
+    padding: 0 0 0 12px;
+    width: calc(100% - 58px);
+  }
+
+  .topic-meta-data {
+    padding: 0 0 8px 0;
+    margin-bottom: 10px;
+    border-bottom: 2px solid rgb(236 238 242 / 0.22);
+    align-items: baseline;
+
+    .names {
+      gap: 8px;
+      align-items: baseline;
+
+      .first a {
+        font-family: var(--mako-font);
+        font-size: 22px;
+        font-weight: 400;
+        color: var(--mako-ink-label);
+        text-shadow: var(--mako-text-shadow);
+      }
+
+      .second a {
+        font-family: var(--mako-font);
+        font-size: 18px;
+        color: var(--mako-ink-muted);
+      }
+
+      .user-title {
+        @include mako-pixel-label(9px);
+        color: var(--mako-ink-yellow);
+        background: rgb(0 0 0 / 0.35);
+        border: 1px solid rgb(240 228 66 / 0.45);
+        border-radius: 3px;
+        padding: 2px 6px;
+      }
+
+      .d-icon-shield-halved {
+        color: var(--mako-ink-yellow);
+      }
+    }
+
+    .post-infos {
+      .post-date,
+      .post-date .relative-date {
+        @include mako-num(10px);
+        color: var(--mako-ink-muted);
+      }
+    }
+  }
+}
+
+// ---------- Post Body (.cooked) ----------
+.cooked {
+  font-family: var(--mako-font);
+  font-size: 22px;
+  line-height: 1.28;
+  color: var(--mako-ink);
+  text-shadow: var(--mako-text-shadow-sm);
+
+  // Switchable to Encode Sans Condensed for marathon reading via Config menu or setting
+  html[data-mako-font="readable"] & {
+    font-family: var(--mako-font-readable);
+    font-size: 16.5px;
+    line-height: 1.58;
+    text-shadow: 1px 1px 0 rgb(0 0 0 / 0.85);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--mako-font);
+    font-weight: 400;
+    color: var(--mako-ink-label);
+    text-shadow: var(--mako-text-shadow);
+    margin-top: 1.1em;
+    margin-bottom: 0.45em;
+  }
+
+  h1 { font-size: 30px; }
+  h2 { font-size: 26px; border-bottom: 2px solid rgb(236 238 242 / 0.28); padding-bottom: 4px; }
+  h3 { font-size: 23px; color: var(--mako-ink-yellow); }
+
+  p {
+    margin-bottom: 0.85em;
+  }
+
+  strong,
+  b {
+    color: #ffffff;
+  }
+
+  hr {
+    border: 0;
+    height: 3px;
+    margin: 16px 0;
+    background: linear-gradient(to bottom, #181828 0%, #e8e8ee 45%, #363862 100%);
+  }
+
+  // Blockquotes & Discourse Quotes -> Recessed FF7 Sub-Window
+  blockquote,
+  aside.quote {
+    margin: 12px 0;
+  }
+
+  aside.quote {
+    .title {
+      background: rgb(0 0 0 / 0.42);
+      border: 2px solid #485490;
+      border-bottom: 1px solid #303a6e;
+      border-left: 4px solid var(--mako-ink-label);
+      border-radius: 4px 4px 0 0;
+      color: var(--mako-ink-label);
+      padding: 6px 12px;
+      font-family: var(--mako-font);
+      font-size: 19px;
+    }
+
+    blockquote {
+      @include mako-recessed;
+      border-left: 4px solid var(--mako-ink-label);
+      border-top: 0;
+      border-radius: 0 0 4px 4px;
+      padding: 10px 14px;
+      margin: 0;
+    }
+  }
+
+  > blockquote {
+    @include mako-recessed;
+    border-left: 4px solid var(--mako-ink-label);
+    padding: 10px 14px;
+  }
+
+  // Inline code
+  p > code,
+  li > code,
+  td > code {
+    font-family: var(--mako-font-mono);
+    font-size: 13.5px;
+    color: #58dcff;
+    background: #060816;
+    border: 1px solid #2c3670;
+    border-radius: 3px;
+    padding: 1px 6px;
+    text-shadow: none;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  // Code Blocks -> materia-ui FF7 Materia Syntax Palette (from docs.css)
+  pre {
+    margin: 14px 0;
+    background: #060816;
+    border: 2px solid #2c3670;
+    border-radius: 4px;
+    box-shadow:
+      inset 2px 2px 0 rgb(0 0 0 / 0.7),
+      0 2px 8px rgb(0 0 0 / 0.6);
+
+    code {
+      font-family: var(--mako-font-mono);
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: #e6ebfc;
+      background: transparent !important;
+      text-shadow: none;
+      -webkit-font-smoothing: antialiased;
+      padding: 12px 16px;
+    }
+
+    // Highlight.js tokens mapped to materia-ui's FF7 Materia syntax colors
+    .hljs-keyword,
+    .hljs-selector-tag,
+    .hljs-built_in { color: #ff7ae0; }
+    .hljs-name,
+    .hljs-tag,
+    .hljs-title,
+    .hljs-function { color: #58dcff; }
+    .hljs-attr,
+    .hljs-attribute,
+    .hljs-type,
+    .hljs-class { color: #f6e466; }
+    .hljs-string,
+    .hljs-symbol,
+    .hljs-addition { color: #6ef09c; }
+    .hljs-number,
+    .hljs-literal { color: #b89eff; }
+    .hljs-comment,
+    .hljs-quote { color: #6c76a4; font-style: italic; }
+    .hljs-deletion { color: #e83838; }
+  }
+
+  // Tables inside posts -> .mako-table
+  .md-table table,
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    background: rgb(0 0 0 / 0.22);
+    border: 1px solid rgb(236 238 242 / 0.25);
+
+    thead th {
+      @include mako-pixel-label(11px);
+      text-align: left;
+      padding: 7px 10px;
+      border-bottom: 2px solid var(--mako-border-light);
+      background: rgb(0 0 0 / 0.35);
+    }
+
+    tbody td {
+      padding: 6px 10px;
+      border-bottom: 1px solid rgb(236 238 242 / 0.12);
+    }
+
+    tbody tr:hover {
+      background: rgb(255 255 255 / 0.06);
+    }
+  }
+
+  // Onebox cards
+  aside.onebox {
+    @include mako-recessed;
+    border-color: var(--mako-border-light);
+    padding: 12px 14px;
+
+    header a {
+      color: var(--mako-ink-label);
+    }
+  }
+}
+
+// ---------- Post Action Controls (Like, Reply, Share, Bookmark) ----------
+nav.post-controls {
+  padding-top: 8px;
+  border-top: 1px solid rgb(236 238 242 / 0.16);
+  margin-top: 10px;
+
+  .actions {
+    gap: 4px;
+
+    button {
+      border-radius: 4px;
+      color: var(--mako-ink-muted);
+
+      &:hover {
+        background: rgb(255 255 255 / 0.1);
+        color: var(--mako-ink);
+      }
+
+      &.has-like,
+      &.my-likes {
+        color: #eea1e9;
+
+        .d-icon {
+          color: #eea1e9;
+        }
+      }
+    }
+
+    .like-count {
+      @include mako-num(10px);
+      color: #eea1e9;
+    }
+
+    button.reply {
+      .d-icon {
+        color: var(--mako-ink-label);
+      }
+    }
+  }
+}
+
+// ---------- Topic Map (Battle Stats Summary Window) ----------
+.topic-map {
+  @include mako-recessed;
+  border: 2px solid rgb(236 238 242 / 0.45) !important;
+  border-radius: var(--mako-radius);
+  margin-top: 14px;
+  overflow: hidden;
+
+  .topic-map__contents {
+    padding: 8px 12px;
+  }
+
+  .topic-map__stats {
+    gap: 12px;
+
+    .topic-map__stat-label {
+      @include mako-pixel-label(9px);
+    }
+
+    .number {
+      @include mako-num(12px);
+      color: var(--mako-ink-yellow);
+    }
+  }
+
+  .topic-map__views-trigger,
+  .topic-map__likes-trigger,
+  .topic-map__users-trigger {
+    background: transparent;
+    border: 0;
+
+    &:hover {
+      background: rgb(255 255 255 / 0.08);
+    }
+  }
+
+  .buttons .btn {
+    border: 0;
+    box-shadow: none;
+    background: rgb(0 0 0 / 0.35);
+  }
+}
+
+// ---------- Small Action Posts (FF7 Field Banner) ----------
+.small-action {
+  @include mako-window(6px 16px);
+  border-top: 2px solid var(--mako-border-light) !important;
+  margin: 10px auto;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  .topic-avatar {
+    width: auto;
+    padding: 0;
+
+    .d-icon {
+      color: var(--mako-ink-yellow);
+    }
+  }
+
+  .small-action-desc {
+    font-family: var(--mako-font);
+    font-size: 19px;
+    color: var(--mako-ink);
+    padding: 0;
+  }
+}
+
+// ---------- Topic Footer Controls & Suggested Topics ----------
+#topic-footer-buttons {
+  @include mako-window(12px 16px);
+  margin: 14px 0 !important;
+  max-width: 100%;
+}
+
+.more-topics__container {
+  margin-top: 18px;
+
+  .more-topics__list-title {
+    @include mako-pixel-label(12px);
+    margin-bottom: 8px;
+  }
+}
+
+// ---------- Topic Timeline Scrubber (FF7 HP/ATB Vertical Gauge Window) ----------
+.timeline-container {
+  .topic-timeline {
+    @include mako-window(12px 14px);
+    margin-left: 16px;
+    min-width: 120px;
+
+    .timeline-date-wrapper a {
+      @include mako-num(9px);
+      color: var(--mako-ink-label);
+    }
+
+    .timeline-scrollarea {
+      border-left: 3px solid #2b2e5a !important;
+      box-shadow: -1px 0 0 #000000;
+    }
+
+    .timeline-scroller {
+      .timeline-handle {
+        width: 8px !important;
+        border-radius: 2px !important;
+        background: linear-gradient(
+          to bottom,
+          var(--mako-hp-end) 0%,
+          var(--mako-hp-mid) 50%,
+          var(--mako-hp-start) 100%
+        ) !important;
+        border: 1px solid #ffffff;
+        box-shadow: 0 0 8px rgb(56 200 232 / 0.75);
+      }
+
+      .timeline-replies {
+        @include mako-num(11px);
+        color: var(--mako-ink-yellow);
+      }
+
+      .timeline-ago {
+        font-family: var(--mako-font);
+        font-size: 17px;
+        color: var(--mako-ink-muted);
+      }
+    }
+
+    .timeline-footer-controls {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid rgb(236 238 242 / 0.2);
+    }
+  }
+}

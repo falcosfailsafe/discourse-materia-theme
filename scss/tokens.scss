@@ -1,0 +1,315 @@
+// @bruceblay/materia-ui Design Tokens & Mixins for Discourse
+// Pixel-accurate 1997 PSX Final Fantasy VII visual system.
+
+@font-face {
+  font-family: "Reactor7";
+  src: url($font-reactor7) format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Mako Pixel";
+  src: url($font-mako-pixel) format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Mako Num";
+  src: url($font-mako-num) format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Mako Readable";
+  src: url($font-encode-400) format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Mako Readable";
+  src: url($font-encode-500) format("woff2");
+  font-weight: 500 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  // Ground & 4-corner FF7 window gradient (Classic Blue default)
+  --mako-ground: #000000;
+  --mako-win-tl: #0000b0;
+  --mako-win-tr: #000080;
+  --mako-win-bl: #000050;
+  --mako-win-br: #000020;
+
+  // 6-layer cylindrical silver bevel frame
+  --mako-border-outer: #101016;
+  --mako-border-slope: #7e808a;
+  --mako-border-light: #eceef2;
+  --mako-border-mid: #989aa8;
+  --mako-border-inner: #44466c;
+  --mako-border-shadow: #181a48;
+  --mako-radius: 6px;
+
+  // Typography
+  --mako-font: "Reactor7", monospace;
+  --mako-font-pixel: "Mako Pixel", "Silkscreen", monospace;
+  --mako-font-num: "Mako Num", "Press Start 2P", monospace;
+  --mako-font-readable: "Mako Readable", system-ui, -apple-system, sans-serif;
+  --mako-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --mako-text-shadow: 2px 2px 0 #000000;
+  --mako-text-shadow-sm: 1.5px 1.5px 0 #000000;
+
+  // Ink colors
+  --mako-ink: #f0f0f4;
+  --mako-ink-label: #38c8e8;
+  --mako-ink-label-hi: #7cf4ff;
+  --mako-ink-muted: #9094b4;
+  --mako-ink-yellow: #f0e442;
+  --mako-ink-red: #e83838;
+  --mako-ink-green: #5ce46c;
+
+  // Gauges & tracks
+  --mako-track: #44444c;
+  --mako-track-dark: #1c1e38;
+  --mako-hp-start: #2444dc;
+  --mako-hp-mid: #6088f4;
+  --mako-hp-end: #c4ccff;
+  --mako-mp-start: #20cc7c;
+  --mako-mp-mid: #5cecb0;
+  --mako-mp-end: #b8fcf4;
+
+  // Exact pixel-extracted PNG sprites
+  --mako-cursor-url: url("#{$sprite-hand}");
+  --mako-orb-magic-url: url("#{$sprite-orb-magic}");
+  --mako-orb-support-url: url("#{$sprite-orb-support}");
+  --mako-orb-command-url: url("#{$sprite-orb-command}");
+  --mako-orb-independent-url: url("#{$sprite-orb-independent}");
+  --mako-orb-summon-url: url("#{$sprite-orb-summon}");
+  --mako-slot-single-url: url("#{$sprite-slot-single}");
+  --mako-slot-linked-url: url("#{$sprite-slot-linked}");
+  --mako-slider-thumb-url: url("#{$sprite-slider-thumb}");
+
+  // Motion
+  --mako-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  // Discourse font overrides
+  --font-family: var(--mako-font);
+  --heading-font-family: var(--mako-font);
+}
+
+// FF7 Config -> Window Color presets (all 6 classic presets)
+:root[data-mako-theme="mako"] {
+  --mako-win-tl: #007458;
+  --mako-win-tr: #005442;
+  --mako-win-bl: #003428;
+  --mako-win-br: #001812;
+  --mako-border-inner: #1d5a4a;
+  --mako-border-shadow: #0a2a20;
+}
+
+:root[data-mako-theme="crimson"] {
+  --mako-win-tl: #941628;
+  --mako-win-tr: #6e1020;
+  --mako-win-bl: #440814;
+  --mako-win-br: #20040a;
+  --mako-border-inner: #6e2636;
+  --mako-border-shadow: #340812;
+}
+
+:root[data-mako-theme="amethyst"] {
+  --mako-win-tl: #5c1c94;
+  --mako-win-tr: #421270;
+  --mako-win-bl: #280a48;
+  --mako-win-br: #120424;
+  --mako-border-inner: #5a3478;
+  --mako-border-shadow: #220a3c;
+}
+
+:root[data-mako-theme="midnight"] {
+  --mako-win-tl: #242636;
+  --mako-win-tr: #181a26;
+  --mako-win-bl: #10121c;
+  --mako-win-br: #06070c;
+  --mako-border-inner: #3c4058;
+  --mako-border-shadow: #141624;
+}
+
+:root[data-mako-theme="gold"] {
+  --mako-win-tl: #8a6410;
+  --mako-win-tr: #684a0c;
+  --mako-win-bl: #402c06;
+  --mako-win-br: #1e1402;
+  --mako-border-inner: #6e5826;
+  --mako-border-shadow: #302006;
+}
+
+// Reusable 4-corner gradient + 6-layer cylindrical silver bevel window mixin
+@mixin mako-window($pad: null) {
+  box-sizing: border-box;
+  background: linear-gradient(
+    153deg,
+    var(--mako-win-tl) 0%,
+    color-mix(in srgb, var(--mako-win-tr) 50%, var(--mako-win-bl)) 50%,
+    var(--mako-win-br) 100%
+  );
+  background-clip: border-box;
+  border: 2px solid var(--mako-border-light);
+  border-radius: var(--mako-radius);
+  box-shadow:
+    inset 0 0 0 1px var(--mako-border-mid),
+    inset 0 0 0 2px var(--mako-border-inner),
+    inset 0 0 0 3px var(--mako-border-shadow),
+    0 0 0 1px var(--mako-border-slope),
+    0 0 0 2px var(--mako-border-outer),
+    0 4px 14px rgb(0 0 0 / 0.8);
+  color: var(--mako-ink);
+  text-shadow: var(--mako-text-shadow);
+  @if $pad != null {
+    padding: $pad;
+  }
+}
+
+// Compact silver bevel (buttons, select triggers, mini badges)
+@mixin mako-bevel-compact {
+  box-sizing: border-box;
+  background: linear-gradient(
+    153deg,
+    var(--mako-win-tl) 0%,
+    color-mix(in srgb, var(--mako-win-tr) 50%, var(--mako-win-bl)) 50%,
+    var(--mako-win-br) 100%
+  );
+  background-clip: border-box;
+  border: 2px solid var(--mako-border-light);
+  border-radius: var(--mako-radius);
+  box-shadow:
+    inset 0 0 0 1px var(--mako-border-mid),
+    inset 0 0 0 2px var(--mako-border-inner),
+    0 0 0 1px var(--mako-border-slope),
+    0 0 0 2px var(--mako-border-outer);
+  color: var(--mako-ink);
+  text-shadow: var(--mako-text-shadow);
+}
+
+// Recessed inner pane (code blocks, quotes, search inputs)
+@mixin mako-recessed {
+  background: rgb(4 6 20 / 0.72);
+  border: 2px solid color-mix(in srgb, var(--mako-border-inner) 85%, #485490);
+  border-radius: 4px;
+  box-shadow:
+    inset 2px 2px 0 rgb(0 0 0 / 0.65),
+    inset -1px -1px 0 rgb(255 255 255 / 0.08);
+}
+
+// Classic PSX Gloved Hand Cursor pseudo-element
+@mixin mako-hand-cursor($left: 2px, $w: 30px, $h: 19px) {
+  &::before {
+    content: "";
+    position: absolute;
+    left: $left;
+    top: 50%;
+    width: $w;
+    height: $h;
+    margin-top: calc(#{$h} / -2);
+    background-image: var(--mako-cursor-url);
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center;
+    image-rendering: pixelated;
+    filter: drop-shadow(2px 2px 1px rgb(0 0 0 / 0.9));
+    opacity: 0;
+    pointer-events: none;
+    z-index: 4;
+  }
+}
+
+// Chunky FF7 bitmap cyan label (LV, HP, MP, table headings)
+@mixin mako-pixel-label($size: 11px) {
+  font-family: var(--mako-font-pixel);
+  font-size: $size;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--mako-ink-label);
+  text-shadow:
+    1.5px 1.5px 0 #000000,
+    0 -0.5px 0 var(--mako-ink-label-hi);
+}
+
+// Wide FF7 bitmap numerals (counters, replies, views, post numbers)
+@mixin mako-num($size: 11px) {
+  font-family: var(--mako-font-num);
+  font-size: $size;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 2px 2px 0 #000000;
+}
+
+// Double-bevel horizontal tiled window seam
+@mixin mako-separator {
+  border: 0;
+  height: 8px;
+  background: linear-gradient(
+    to bottom,
+    #181a48 0%,
+    #44466c 12%,
+    #eceef2 24%,
+    #eceef2 36%,
+    #101016 45%,
+    #101016 55%,
+    #eceef2 64%,
+    #eceef2 76%,
+    #44466c 88%,
+    #181a48 100%
+  );
+}
+
+// Keyframe animations from @bruceblay/materia-ui
+@keyframes mako-cursor-bob {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(-3px);
+  }
+}
+
+@keyframes mako-limit-pulse {
+  0%, 100% { background-color: #e8a88c; }
+  25% { background-color: #d8e698; }
+  50% { background-color: #96dce0; }
+  75% { background-color: #dea0d8; }
+}
+
+@keyframes mako-limit-text-cycle {
+  0%, 100% { color: #e848d0; }
+  17% { color: #ff4c58; }
+  34% { color: #f4f058; }
+  50% { color: #ffffff; }
+  67% { color: #58e4ff; }
+  84% { color: #5878ff; }
+}
+
+@keyframes mako-spinner-step {
+  0%, 100% {
+    opacity: 0.28;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes mako-skeleton-scan {
+  0% { background-position: 180% 0, 0 0, 0 0; }
+  100% { background-position: -80% 0, 0 0, 0 0; }
+}

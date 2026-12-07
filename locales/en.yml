@@ -1,0 +1,40 @@
+en:
+  theme_metadata:
+    description: "A 1997 PlayStation Final Fantasy VII Discourse theme built with @bruceblay/materia-ui design tokens, 6-layer silver bevel windows, gloved hand cursor, Materia orb sprites, 6 Window Color presets, and Web Audio menu SFX."
+    settings:
+      default_window_color: "Default FF7 Window Color preset"
+      enable_sfx_by_default: "Enable FF7 Web Audio menu sound effects by default"
+      post_font_style: "Default post body font style"
+      show_party_hud: "Show FF7 Party Status & Sector Location HUD on discovery pages"
+      enable_crt_scanlines: "Enable subtle CRT scanlines by default"
+  materia:
+    config:
+      title: "FF7 Config — Window Color & Audio"
+      heading: "CONFIG"
+      window_color: "Window Color"
+      sfx: "Menu SFX"
+      post_font: "Post Font"
+      scanlines: "CRT Lines"
+      font_pixel: "FF7 Pixel"
+      font_readable: "Condensed"
+      on: "On"
+      off: "Off"
+      themes:
+        classic: "Classic Blue"
+        mako: "Mako Green"
+        crimson: "Shinra Crimson"
+        amethyst: "Midgar Purple"
+        midnight: "Midnight Dark"
+        gold: "Gold Saucer"
+    hud:
+      location_default: "MIDGAR — LATEST"
+      guest_name: "STRANGER"
+      guest_rank: "NEW GAME"
+      guest_cta: "Log In to Join Party"
+      level: "LV"
+      hp: "HP"
+      mp: "MP"
+      limit: "LIMIT"
+      time: "TIME"
+      posts: "POSTS"
+      topics: "TOPICS"

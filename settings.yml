@@ -1,0 +1,34 @@
+default_window_color:
+  type: enum
+  default: classic
+  choices:
+    - classic
+    - mako
+    - crimson
+    - amethyst
+    - midnight
+    - gold
+  description: "Default FF7 Window Color preset (visitors can override live from the header Config menu)."
+
+enable_sfx_by_default:
+  type: bool
+  default: true
+  description: "Enable 1997 PSX FF7 menu sound effects (cursor blips, confirm, cancel, modal open) by default. Visitors can toggle SFX in the header Config menu."
+
+post_font_style:
+  type: enum
+  default: reactor7
+  choices:
+    - reactor7
+    - readable
+  description: "Font for forum post bodies (.cooked): 'reactor7' for authentic FF7 dialogue-box pixel type, or 'readable' for Encode Sans Condensed."
+
+show_party_hud:
+  type: bool
+  default: true
+  description: "Show the compact FF7 Party Status & Sector Location HUD bar above discovery topic lists."
+
+enable_crt_scanlines:
+  type: bool
+  default: false
+  description: "Enable subtle CRT scanlines overlay across the viewport by default (also toggleable from the header Config menu)."

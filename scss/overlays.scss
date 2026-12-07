@@ -1,0 +1,209 @@
+// Modals, Dropdown Menus, User Menu, Search Menu, User Card (Party Status Window), Toasts, Profile
+
+// ---------- Modals (DModal) ----------
+.d-modal__backdrop {
+  background: rgb(0 0 0 / 0.72);
+}
+
+.d-modal__container {
+  @include mako-window(0);
+  overflow: hidden;
+
+  .d-modal__header {
+    background: rgb(0 0 0 / 0.25);
+    border-bottom: 2px solid var(--mako-border-light);
+    padding: 10px 16px;
+
+    .d-modal__title-text {
+      font-family: var(--mako-font);
+      font-size: 25px;
+      font-weight: 400;
+      color: var(--mako-ink-label);
+      text-shadow: var(--mako-text-shadow);
+    }
+
+    .modal-close .d-icon {
+      color: var(--mako-ink);
+    }
+  }
+
+  .d-modal__body {
+    padding: 14px 16px;
+    font-size: 20px;
+  }
+
+  .d-modal__footer {
+    background: rgb(0 0 0 / 0.22);
+    border-top: 2px solid rgb(236 238 242 / 0.25);
+    padding: 10px 16px;
+  }
+}
+
+// ---------- Dropdown Menu Panels (User Menu, Search Menu, Popovers, Float-Kit Menus) ----------
+.menu-panel,
+.fk-d-menu__inner-content,
+.search-menu .search-menu-panel {
+  @include mako-window(10px 12px);
+  color: var(--mako-ink);
+}
+
+.user-menu.revamped {
+  .tabs-list .btn {
+    background: transparent;
+    border: 1px solid transparent;
+    box-shadow: none;
+
+    &.active {
+      background: rgb(255 255 255 / 0.12);
+      border-color: var(--mako-ink-label);
+
+      .d-icon {
+        color: var(--mako-ink-yellow);
+      }
+    }
+  }
+
+  .quick-access-panel li {
+    position: relative;
+    border-radius: 3px;
+
+    &:hover,
+    &:focus-within {
+      background: rgb(255 255 255 / 0.09);
+    }
+
+    a,
+    button {
+      font-family: var(--mako-font);
+      font-size: 19px;
+      color: var(--mako-ink);
+    }
+  }
+}
+
+.dropdown-menu {
+  .dropdown-menu__item {
+    .btn {
+      position: relative;
+      padding-left: 34px !important;
+      @include mako-hand-cursor(2px, 26px, 17px);
+
+      &:hover::before,
+      &:focus-visible::before {
+        opacity: 1;
+      }
+    }
+  }
+}
+
+// ---------- User Card (#user-card) -> FF7 Party Member Status Window ----------
+#user-card,
+#group-card {
+  @include mako-window(0);
+  overflow: hidden;
+
+  .card-content {
+    background: transparent !important;
+    padding: 14px 16px;
+  }
+
+  .user-card-avatar img.avatar {
+    border: 2px solid var(--mako-border-light);
+    border-radius: 2px !important;
+    width: 80px;
+    height: 80px;
+  }
+
+  .names {
+    h1 a,
+    h2 {
+      font-family: var(--mako-font);
+      color: var(--mako-ink-label);
+      text-shadow: var(--mako-text-shadow);
+    }
+
+    h1 a {
+      font-size: 26px;
+    }
+
+    h2 {
+      font-size: 19px;
+      color: var(--mako-ink);
+    }
+  }
+
+  .bio {
+    font-family: var(--mako-font-readable);
+    font-size: 14.5px;
+    color: #d4d8f2;
+    text-shadow: 1px 1px 0 #000000;
+  }
+
+  .metadata {
+    border-top: 2px solid rgb(236 238 242 / 0.25);
+    padding-top: 8px;
+    margin-top: 8px;
+
+    h3 {
+      @include mako-pixel-label(9px);
+
+      .desc {
+        @include mako-num(10px);
+        color: var(--mako-ink-yellow);
+        display: inline-block;
+        margin-left: 4px;
+      }
+    }
+  }
+}
+
+// ---------- User Profile Page ----------
+.user-main {
+  .about .details {
+    @include mako-window(16px 20px);
+    margin-bottom: 12px;
+  }
+
+  .about .secondary {
+    @include mako-window(10px 16px);
+    margin-bottom: 12px;
+
+    dt {
+      @include mako-pixel-label(9px);
+    }
+
+    dd {
+      @include mako-num(11px);
+      color: var(--mako-ink-yellow);
+    }
+  }
+
+  .user-content {
+    @include mako-window(16px 20px);
+  }
+}
+
+// ---------- Toasts & Tooltips ----------
+.fk-d-toasts .fk-d-toast {
+  @include mako-window(10px 16px);
+  font-family: var(--mako-font);
+  font-size: 20px;
+}
+
+.fk-d-tooltip__inner-content {
+  @include mako-window(5px 10px);
+  font-family: var(--mako-font);
+  font-size: 18px;
+}
+
+// ---------- Search Page ----------
+.search-container {
+  .search-header {
+    @include mako-window(14px 18px);
+    margin-bottom: 12px;
+  }
+
+  .search-results {
+    @include mako-window(12px 16px);
+  }
+}

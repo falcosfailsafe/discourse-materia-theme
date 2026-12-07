@@ -1,0 +1,765 @@
+// Discovery Views: FF7 Party Status HUD, Navigation Command Bar, Select-Kit, Topic List Table, Categories
+
+// ---------- FF7 Party Status & Location HUD ----------
+.mako-party-hud {
+  @include mako-window(10px 16px);
+  display: grid;
+  grid-template-columns: minmax(210px, 1.15fr) minmax(240px, 1.4fr) auto;
+  align-items: center;
+  gap: 14px 20px;
+  margin-bottom: 12px;
+
+  &__identity {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  &__portrait {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    background: #0a0c18;
+    border: 2px solid var(--mako-border-light);
+    border-radius: 2px;
+    box-shadow:
+      0 0 0 1px #000000,
+      2px 2px 0 rgb(0 0 0 / 0.85);
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+  }
+
+  &__portrait-orb {
+    width: 26px;
+    height: 26px;
+    background-image: var(--mako-orb-magic-url);
+    background-size: contain;
+    background-repeat: no-repeat;
+    image-rendering: pixelated;
+    filter: drop-shadow(0 0 6px rgb(92 228 108 / 0.7));
+  }
+
+  &__who {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+  }
+
+  &__name-row {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  &__name {
+    font-family: var(--mako-font);
+    font-size: 24px;
+    line-height: 1;
+    color: var(--mako-ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__lv {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 5px;
+  }
+
+  &__lv-label {
+    @include mako-pixel-label(10px);
+  }
+
+  &__lv-val {
+    @include mako-num(11px);
+    color: var(--mako-ink-yellow);
+  }
+
+  &__rank {
+    @include mako-pixel-label(9px);
+    color: var(--mako-ink-muted);
+    letter-spacing: 0.05em;
+  }
+
+  &__gauges {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    align-items: center;
+  }
+
+  &__gauge {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  &__gauge-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  &__gauge-label {
+    @include mako-pixel-label(10px);
+  }
+
+  &__gauge-val {
+    @include mako-num(10px);
+    color: var(--mako-ink);
+  }
+
+  &__track-thin {
+    position: relative;
+    width: 100%;
+    height: 4px;
+    background: #141638;
+    box-shadow: 0 1px 0 #000000;
+    overflow: hidden;
+  }
+
+  &__fill-hp {
+    height: 100%;
+    background: linear-gradient(
+      to right,
+      var(--mako-hp-start) 0%,
+      var(--mako-hp-mid) 55%,
+      var(--mako-hp-end) 100%
+    );
+    transition: width 220ms var(--mako-ease);
+  }
+
+  &__fill-mp {
+    height: 100%;
+    background: linear-gradient(
+      to right,
+      var(--mako-mp-start) 0%,
+      var(--mako-mp-mid) 55%,
+      var(--mako-mp-end) 100%
+    );
+    transition: width 220ms var(--mako-ease);
+  }
+
+  &__track-boxed {
+    position: relative;
+    width: 100%;
+    height: 12px;
+    background: linear-gradient(
+      to bottom,
+      #191923 0%,
+      #312f3a 22%,
+      #524e56 50%,
+      #676362 78%,
+      #6d6d61 100%
+    );
+    border: 2px solid #e4e6f2;
+    border-right-color: #9e9fae;
+    border-bottom-color: #9092a2;
+    box-shadow:
+      inset 0 1px 0 #14141e,
+      0 0 0 1px #0c0c18;
+    overflow: hidden;
+    box-sizing: border-box;
+  }
+
+  &__fill-limit {
+    height: 100%;
+    background: linear-gradient(
+      to bottom,
+      #863087 0%,
+      #a44694 18%,
+      #d377c0 36%,
+      #eea1e9 52%,
+      #bd77cf 74%,
+      #b26fbe 90%,
+      #c892c2 100%
+    );
+
+    &[data-full="true"] {
+      background-color: #e8a88c;
+      background-image: linear-gradient(
+        to bottom,
+        rgb(0 0 0 / 0.34) 0%,
+        rgb(255 255 255 / 0.42) 32%,
+        rgb(255 255 255 / 0.14) 60%,
+        rgb(0 0 0 / 0.34) 100%
+      );
+      animation: mako-limit-pulse 0.38s linear infinite;
+    }
+  }
+
+  &__limit-rainbow {
+    display: inline-flex;
+
+    > span {
+      @include mako-pixel-label(10px);
+      animation: mako-limit-text-cycle 0.32s linear infinite;
+    }
+
+    > span:nth-child(1) { animation-delay: -0.30s; }
+    > span:nth-child(2) { animation-delay: -0.24s; }
+    > span:nth-child(3) { animation-delay: -0.18s; }
+    > span:nth-child(4) { animation-delay: -0.12s; }
+    > span:nth-child(5) { animation-delay: -0.06s; }
+  }
+
+  &__meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+    padding-left: 16px;
+    border-left: 2px solid rgb(236 238 242 / 0.28);
+  }
+
+  &__location {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--mako-font);
+    font-size: 20px;
+    line-height: 1;
+    color: var(--mako-ink-yellow);
+    white-space: nowrap;
+  }
+
+  &__clock-row {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  &__clock-label {
+    @include mako-pixel-label(9px);
+  }
+
+  &__clock-val {
+    @include mako-num(11px);
+    color: var(--mako-ink);
+  }
+}
+
+// ---------- Discovery Navigation Command Bar ----------
+.list-controls {
+  margin-bottom: 12px;
+
+  .navigation-container {
+    @include mako-window(8px 14px);
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    margin-bottom: 0;
+  }
+}
+
+// Nav pills styled like FF7 Command Tabs with Gloved Hand Cursor
+.nav-pills {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+
+  > li {
+    margin: 0;
+
+    > a,
+    > button {
+      position: relative;
+      padding: 4px 12px 4px 32px !important;
+      border: 0 !important;
+      border-radius: 4px !important;
+      background: transparent !important;
+      font-family: var(--mako-font);
+      font-size: 21px;
+      line-height: 1.05;
+      color: var(--mako-ink-muted) !important;
+      text-shadow: var(--mako-text-shadow-sm);
+
+      @include mako-hand-cursor(1px, 28px, 18px);
+
+      &::after {
+        display: none !important;
+      }
+
+      &:hover,
+      &:focus-visible {
+        background: rgb(255 255 255 / 0.08) !important;
+        color: var(--mako-ink) !important;
+
+        &::before {
+          opacity: 1;
+        }
+      }
+
+      &.active {
+        background: rgb(255 255 255 / 0.11) !important;
+        color: #ffffff !important;
+        border-bottom: 2px solid var(--mako-ink-label) !important;
+
+        &::before {
+          opacity: 1;
+          animation: mako-cursor-bob 0.8s steps(2, end) infinite;
+        }
+      }
+    }
+  }
+}
+
+// ---------- Select-Kit Dropdowns (Category / Tag / Period Filters) ----------
+.select-kit {
+  .select-kit-header {
+    @include mako-bevel-compact;
+    min-height: 34px;
+    padding: 3px 10px !important;
+    font-family: var(--mako-font);
+    font-size: 19px;
+    color: var(--mako-ink) !important;
+
+    .caret-icon {
+      color: var(--mako-ink-label) !important;
+    }
+
+    &:hover,
+    &:focus-visible {
+      border-color: #ffffff;
+      filter: brightness(1.14);
+    }
+  }
+
+  .select-kit-body {
+    @include mako-window(6px 6px);
+    overflow: visible;
+    margin-top: 4px;
+  }
+
+  .select-kit-filter {
+    border-bottom: 1px solid rgb(236 238 242 / 0.25);
+    padding: 4px 6px;
+  }
+
+  .select-kit-collection {
+    background: transparent !important;
+  }
+
+  .select-kit-row {
+    position: relative;
+    padding: 4px 10px 4px 32px !important;
+    font-family: var(--mako-font);
+    font-size: 19px;
+    color: var(--mako-ink) !important;
+    background: transparent !important;
+    border-radius: 3px;
+
+    @include mako-hand-cursor(1px, 26px, 17px);
+
+    &.is-highlighted,
+    &.is-selected,
+    &:hover {
+      background: rgb(255 255 255 / 0.1) !important;
+
+      &::before {
+        opacity: 1;
+      }
+    }
+
+    .desc {
+      color: var(--mako-ink-muted);
+      font-size: 16px;
+    }
+  }
+}
+
+// ---------- Topic List -> FF7 Data Table Window ----------
+.list-container .contents,
+.topic-list-main-outlet {
+  position: relative;
+}
+
+.topic-list {
+  @include mako-window(0);
+  width: 100%;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  overflow: hidden;
+
+  .topic-list-header {
+    background: rgb(0 0 0 / 0.26);
+
+    tr {
+      border-bottom: 2px solid var(--mako-border-light);
+    }
+
+    th {
+      @include mako-pixel-label(11px);
+      padding: 10px 12px !important;
+      border-bottom: 2px solid var(--mako-border-light) !important;
+      color: var(--mako-ink-label) !important;
+      white-space: nowrap;
+
+      &.sortable:hover {
+        background: rgb(255 255 255 / 0.08);
+        color: var(--mako-ink-label-hi) !important;
+      }
+
+      .d-icon {
+        color: var(--mako-ink-yellow);
+      }
+    }
+  }
+
+  .topic-list-body {
+    border-top: 0 !important;
+  }
+
+  .topic-list-item {
+    border-bottom: 1px solid rgb(236 238 242 / 0.14) !important;
+    background: transparent !important;
+    transition: background-color 80ms var(--mako-ease);
+
+    &:hover {
+      background: rgb(255 255 255 / 0.08) !important;
+
+      td.main-link::before {
+        opacity: 1;
+      }
+    }
+
+    &.visited {
+      .main-link a.title {
+        color: #b4b8dc;
+      }
+    }
+
+    &.pinned {
+      background: rgb(56 200 232 / 0.06) !important;
+    }
+
+    &.closed {
+      opacity: 0.88;
+    }
+
+    td {
+      padding: 11px 10px !important;
+      vertical-align: middle;
+      border: 0 !important;
+    }
+
+    // Gloved hand cursor inside the main topic cell so table overflow never clips it
+    td.main-link {
+      position: relative;
+      padding-left: 38px !important;
+
+      @include mako-hand-cursor(5px, 28px, 18px);
+
+      .link-top-line {
+        display: flex;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      a.title {
+        font-family: var(--mako-font);
+        font-size: 22px;
+        line-height: 1.1;
+        color: var(--mako-ink);
+        text-shadow: var(--mako-text-shadow);
+        padding: 0;
+
+        &:hover {
+          color: var(--mako-ink-label-hi);
+        }
+      }
+
+      .topic-statuses {
+        .d-icon {
+          color: var(--mako-ink-yellow);
+        }
+      }
+
+      .topic-post-badges {
+        .badge-notification {
+          @include mako-num(9px);
+          border-radius: 3px;
+          padding: 2px 5px;
+          border: 1px solid #ffffff;
+
+          &.new-topic {
+            background: var(--mako-ink-label);
+            color: #000000;
+            text-shadow: none;
+          }
+
+          &.unread-posts {
+            background: var(--mako-ink-yellow);
+            color: #000000;
+            text-shadow: none;
+          }
+        }
+      }
+
+      .link-bottom-line {
+        margin-top: 5px;
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px 10px;
+      }
+
+      .topic-excerpt {
+        margin-top: 6px;
+        font-family: var(--mako-font-readable);
+        font-size: 14px;
+        line-height: 1.38;
+        color: #c2c6e4;
+        text-shadow: 1px 1px 0 #000000;
+      }
+    }
+
+    // Posters column: square FF7 party portraits
+    td.posters {
+      a {
+        margin-right: 3px;
+      }
+
+      img.avatar {
+        width: 28px;
+        height: 28px;
+      }
+    }
+
+    // Numeric stat columns: exact wide FF7 bitmap numerals
+    td.num,
+    td.posts,
+    td.views,
+    td.activity {
+      text-align: center;
+
+      a,
+      span,
+      .number {
+        @include mako-num(11px);
+        color: var(--mako-ink);
+      }
+
+      &.heatmap-low .number,
+      &.heatmap-low a {
+        color: var(--mako-ink-label);
+      }
+
+      &.heatmap-med .number,
+      &.heatmap-med a {
+        color: var(--mako-ink-yellow);
+      }
+
+      &.heatmap-high .number,
+      &.heatmap-high a {
+        color: var(--mako-ink-red);
+      }
+    }
+
+    td.activity a {
+      color: var(--mako-ink-muted);
+    }
+  }
+}
+
+// New / updated topic bar
+.alert.alert-info.clickable {
+  @include mako-window(8px 16px);
+  margin-bottom: 10px;
+  text-align: center;
+  color: var(--mako-ink-yellow);
+  cursor: pointer;
+
+  &:hover {
+    filter: brightness(1.15);
+  }
+}
+
+// ---------- Categories Page (Boxes & Table) ----------
+.category-list,
+.categories-and-latest .category-list {
+  @include mako-window(0);
+  width: 100%;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  overflow: hidden;
+
+  thead th {
+    @include mako-pixel-label(11px);
+    padding: 10px 14px;
+    background: rgb(0 0 0 / 0.25);
+    border-bottom: 2px solid var(--mako-border-light);
+    color: var(--mako-ink-label);
+  }
+
+  tbody tr {
+    border-bottom: 1px solid rgb(236 238 242 / 0.16);
+
+    &:hover {
+      background: rgb(255 255 255 / 0.07);
+    }
+  }
+
+  tbody td {
+    padding: 14px 12px;
+    border-top: 0;
+    border-bottom: 1px solid rgb(236 238 242 / 0.14);
+  }
+
+  .category {
+    border-left-width: 5px !important;
+
+    h3 a {
+      font-family: var(--mako-font);
+      font-size: 24px;
+      color: var(--mako-ink);
+    }
+
+    .category-description {
+      font-family: var(--mako-font-readable);
+      font-size: 14.5px;
+      line-height: 1.4;
+      color: #c8cce8;
+      text-shadow: 1px 1px 0 #000000;
+      margin-top: 4px;
+    }
+  }
+
+  td.topics,
+  td.topics .value,
+  td.topics .number,
+  .category-list-item .topics .value,
+  .category-list-item .topics .number {
+    @include mako-num(12px);
+    color: var(--mako-ink-yellow) !important;
+  }
+
+  td.topics .unit {
+    font-family: var(--mako-font);
+    font-size: 16px;
+    color: var(--mako-ink-muted) !important;
+  }
+
+  .featured-topic {
+    a.title {
+      font-family: var(--mako-font);
+      font-size: 19px;
+      color: var(--mako-ink) !important;
+
+      &:hover {
+        color: var(--mako-ink-label-hi) !important;
+      }
+    }
+
+    .last-posted-at {
+      @include mako-num(9px);
+      color: var(--mako-ink-muted) !important;
+    }
+  }
+}
+
+.categories-and-latest {
+  gap: 14px;
+}
+
+.category-boxes {
+  gap: 14px;
+
+  .category-box {
+    @include mako-window(14px 16px);
+    border-left-width: 4px !important;
+
+    .category-box-heading h3 {
+      font-family: var(--mako-font);
+      font-size: 25px;
+      color: var(--mako-ink);
+    }
+
+    .description {
+      font-family: var(--mako-font-readable);
+      font-size: 14.5px;
+      color: #c8cce8;
+      text-shadow: 1px 1px 0 #000000;
+    }
+  }
+}
+
+// Latest topic list side pane on categories-and-latest page
+.latest-topic-list {
+  @include mako-window(0);
+  overflow: hidden;
+
+  .table-heading {
+    @include mako-pixel-label(11px);
+    padding: 10px 14px;
+    background: rgb(0 0 0 / 0.25);
+    border-bottom: 2px solid var(--mako-border-light);
+    color: var(--mako-ink-label);
+  }
+
+  .latest-topic-list-item {
+    border-bottom: 1px solid rgb(236 238 242 / 0.14);
+    padding: 10px 14px;
+
+    &:hover {
+      background: rgb(255 255 255 / 0.07);
+    }
+
+    .main-link a.title {
+      font-family: var(--mako-font);
+      font-size: 20px;
+      color: var(--mako-ink);
+    }
+
+    .num,
+    .num a,
+    .number,
+    .posts-map .number {
+      @include mako-num(10px);
+      color: var(--mako-ink-yellow) !important;
+    }
+
+    .topic-last-activity a {
+      @include mako-num(9px);
+      color: var(--mako-ink-muted) !important;
+    }
+  }
+}
+
+// Category heading banner on individual category pages
+.category-heading {
+  @include mako-window(14px 18px);
+  margin-bottom: 12px;
+
+  h1 {
+    font-family: var(--mako-font);
+    font-size: 30px;
+    margin: 0 0 4px;
+  }
+
+  p {
+    font-family: var(--mako-font-readable);
+    font-size: 15px;
+    color: #c8cce8;
+    margin: 0;
+  }
+}

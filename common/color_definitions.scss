@@ -1,0 +1,60 @@
+// Map Discourse semantic color variables onto Materia UI's FF7 dark palette.
+// Works cleanly alongside live data-mako-theme window switching.
+
+:root {
+  --d-content-background: #000000;
+  --d-sidebar-background: transparent;
+  --d-sidebar-border-color: transparent;
+  --d-sidebar-link-color: #f0f0f4;
+  --d-sidebar-link-icon-color: #38c8e8;
+  --d-sidebar-active-color: #38c8e8;
+  --d-sidebar-active-background: rgb(255 255 255 / 0.08);
+  --d-sidebar-highlight-background: rgb(255 255 255 / 0.08);
+  --d-sidebar-highlight-color: #f0f0f4;
+  --d-sidebar-header-color: #38c8e8;
+  --d-sidebar-header-icon-color: #38c8e8;
+  --d-sidebar-suffix-color: #f0e442;
+  --d-sidebar-active-suffix-color: #f0e442;
+  --d-sidebar-footer-fade: transparent;
+
+  --d-border-color: rgb(236 238 242 / 0.22);
+  --d-input-bg-color: rgb(6 8 24 / 0.65);
+  --d-input-border-color: #6462c4;
+  --d-input-focused-color: #9e9cf8;
+  --d-selected: rgb(255 255 255 / 0.1);
+  --d-hover: rgb(255 255 255 / 0.07);
+
+  --link-color: #38c8e8;
+  --link-color-hover: #7cf4ff;
+  --d-nav-color: #9ba0c2;
+  --d-nav-color--hover: #f0f0f4;
+  --d-nav-color--active: #f0f0f4;
+  --d-nav-bg-color--hover: rgb(255 255 255 / 0.08);
+  --d-nav-bg-color--active: rgb(255 255 255 / 0.1);
+  --d-nav-border-color--active: #38c8e8;
+
+  --d-button-border-radius: 6px;
+  --d-input-border-radius: 4px;
+  --d-border-radius: 6px;
+  --d-border-radius-large: 6px;
+  --d-nav-pill-border-radius: 4px;
+
+  --primary-very-low: rgb(255 255 255 / 0.06);
+  --primary-low: rgb(255 255 255 / 0.12);
+  --primary-low-mid: #7d82a4;
+  --primary-medium: #a2a7c8;
+  --primary-high: #d6daf0;
+  --primary-very-high: #f0f0f4;
+  --secondary-very-high: #141840;
+  --secondary-high: #0c1032;
+  --secondary-medium: #080b24;
+  --secondary-low: #050718;
+  --tertiary-low: rgb(56 200 232 / 0.18);
+  --tertiary-medium: #38c8e8;
+  --tertiary-hover: #7cf4ff;
+  --highlight-bg: rgb(240 228 66 / 0.14);
+  --highlight-low: rgb(240 228 66 / 0.12);
+  --highlight-medium: #f0e442;
+  --danger-low: rgb(232 56 56 / 0.18);
+  --success-low: rgb(92 228 108 / 0.18);
+}

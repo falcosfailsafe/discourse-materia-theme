@@ -1,0 +1,497 @@
+// Global Ground, Typography, Retro Scrollbars, Buttons, Inputs, Checkboxes, Spinners
+
+html,
+body {
+  background-color: var(--mako-ground) !important;
+  background-image: radial-gradient(
+    ellipse 85% 55% at 50% 0%,
+    color-mix(in srgb, var(--mako-win-tl) 20%, #000000) 0%,
+    #000000 72%
+  );
+  background-attachment: fixed;
+  color: var(--mako-ink);
+  font-family: var(--mako-font);
+  text-shadow: var(--mako-text-shadow);
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// Optional subtle CRT scanline overlay toggled via Config menu or setting
+html[data-mako-crt="on"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgb(0 0 0 / 0) 0px,
+    rgb(0 0 0 / 0) 2px,
+    rgb(0 0 0 / 0.14) 2px,
+    rgb(0 0 0 / 0.14) 4px
+  );
+}
+
+// Main shell wrapper spacing so silver bevel frames breathe against pure black ground
+#main-outlet-wrapper {
+  background: transparent;
+  gap: 10px;
+  padding-inline: 10px;
+}
+
+#main-outlet {
+  padding-top: 14px;
+  padding-bottom: 40px;
+}
+
+// Links
+a {
+  color: var(--mako-ink-label);
+  transition: color 100ms var(--mako-ease);
+
+  &:hover,
+  &:focus-visible {
+    color: var(--mako-ink-label-hi);
+  }
+}
+
+// Selection highlight
+::selection {
+  background: var(--mako-ink-label);
+  color: #000000;
+  text-shadow: none;
+}
+
+// Crisp icon shadows globally
+.d-icon {
+  filter: drop-shadow(1.5px 1.5px 0 rgb(0 0 0 / 0.85));
+}
+
+// Retro PSX Scrollbars
+* {
+  scrollbar-color: #a8a8b4 #1c1e42;
+  scrollbar-width: thin;
+}
+
+::-webkit-scrollbar {
+  width: 11px;
+  height: 11px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1a1c3c;
+  border-left: 1px solid #3c3e68;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to right, #e2e4ec, #8c8e9e);
+  border: 1px solid #f0f2f8;
+}
+
+// FF7 Utility Classes (usable by theme Glimmer components)
+.mako-window {
+  @include mako-window(10px 16px);
+  position: relative;
+  box-sizing: border-box;
+}
+
+.mako-window--compact {
+  padding: 6px 12px;
+}
+
+.mako-label {
+  @include mako-pixel-label(11px);
+}
+
+.mako-num {
+  @include mako-num(11px);
+}
+
+.mako-divider {
+  border: 0;
+  height: 3px;
+  margin: 8px 0;
+  background: linear-gradient(to bottom, #181828 0%, #e8e8ee 45%, #363862 100%);
+}
+
+.mako-separator {
+  @include mako-separator;
+  width: 100%;
+  margin: 8px 0;
+}
+
+.mako-orb {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+  image-rendering: pixelated;
+
+  &--magic { background-image: var(--mako-orb-magic-url); }
+  &--support { background-image: var(--mako-orb-support-url); }
+  &--command { background-image: var(--mako-orb-command-url); }
+  &--independent { background-image: var(--mako-orb-independent-url); }
+  &--summon { background-image: var(--mako-orb-summon-url); }
+}
+
+// ---------- Discourse Buttons -> Materia UI Buttons ----------
+.btn,
+button.btn {
+  font-family: var(--mako-font);
+  font-size: 20px;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  border-radius: var(--mako-radius);
+  transition: background-color 90ms var(--mako-ease), color 90ms var(--mako-ease), filter 90ms var(--mako-ease);
+
+  .d-button-label {
+    text-shadow: var(--mako-text-shadow);
+  }
+}
+
+.btn-default,
+.btn-primary,
+.btn-danger,
+.btn-small:not(.btn-flat):not(.btn-transparent),
+#create-topic {
+  @include mako-bevel-compact;
+  position: relative;
+  padding: 5px 14px 5px 14px;
+  color: var(--mako-ink);
+
+  .d-icon {
+    color: var(--mako-ink-label);
+  }
+
+  &:hover:not(:disabled),
+  &:focus-visible:not(:disabled) {
+    color: #ffffff;
+    filter: brightness(1.18);
+    border-color: #ffffff;
+
+    .d-icon {
+      color: var(--mako-ink-label-hi);
+    }
+  }
+
+  &:active:not(:disabled) {
+    filter: brightness(0.95);
+    transform: translateY(1px);
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    color: var(--mako-ink-muted);
+    cursor: not-allowed;
+  }
+}
+
+.btn-primary,
+#create-topic {
+  border-color: #ffffff;
+
+  .d-icon {
+    color: var(--mako-ink-yellow);
+  }
+
+  // Gloved hand cursor on primary CTA buttons (with safe inner padding!)
+  padding-left: 34px;
+  @include mako-hand-cursor(3px, 28px, 18px);
+
+  &:hover:not(:disabled)::before,
+  &:focus-visible:not(:disabled)::before {
+    opacity: 1;
+    animation: mako-cursor-bob 0.8s steps(2, end) infinite;
+  }
+}
+
+.btn-danger {
+  color: var(--mako-ink-red);
+
+  .d-icon {
+    color: var(--mako-ink-red);
+  }
+
+  &:hover:not(:disabled) {
+    color: #ff6b6b;
+  }
+}
+
+.btn-flat,
+.btn-transparent {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--mako-ink-muted);
+  text-shadow: var(--mako-text-shadow-sm);
+
+  .d-icon {
+    color: var(--mako-ink-muted);
+  }
+
+  &:hover:not(:disabled),
+  &:focus-visible:not(:disabled) {
+    background: rgb(255 255 255 / 0.09);
+    color: var(--mako-ink);
+
+    .d-icon {
+      color: var(--mako-ink-label);
+    }
+  }
+}
+
+// ---------- FF7 Name Entry Inputs & Textareas ----------
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="url"],
+input[type="search"],
+input[type="number"],
+textarea {
+  font-family: var(--mako-font);
+  font-size: 20px;
+  color: var(--mako-ink);
+  caret-color: var(--mako-ink-label-hi);
+  text-shadow: var(--mako-text-shadow-sm);
+  background-color: rgb(6 8 24 / 0.68);
+  border: 1px solid #484a86;
+  border-bottom: 2px solid #6462c4;
+  border-radius: 3px;
+
+  &::placeholder {
+    color: var(--mako-ink-muted);
+  }
+
+  &:focus {
+    outline: none;
+    border-color: var(--mako-ink-label);
+    border-bottom-color: var(--mako-ink-label-hi);
+    box-shadow: 0 0 0 1px rgb(56 200 232 / 0.35);
+  }
+}
+
+// ---------- Materia Socket Checkboxes ----------
+input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  margin: 0 6px 0 0;
+  vertical-align: middle;
+  border: 0;
+  background-color: transparent;
+  background-image: var(--mako-slot-single-url);
+  background-repeat: no-repeat;
+  background-size: 22px 22px;
+  background-position: center;
+  image-rendering: pixelated;
+  cursor: pointer;
+  position: relative;
+  flex-shrink: 0;
+
+  &:checked::after {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    background-image: var(--mako-orb-magic-url);
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center;
+    image-rendering: pixelated;
+  }
+
+  &:focus-visible {
+    outline: 1px solid var(--mako-ink-label);
+    outline-offset: 2px;
+  }
+}
+
+// ---------- Sharp-Cornered Square FF7 Portraits for Avatars ----------
+img.avatar {
+  border-radius: 2px !important;
+  background: #0a0c18;
+  border: 1px solid rgb(236 238 242 / 0.55);
+  box-shadow: 2px 2px 0 rgb(0 0 0 / 0.85);
+  object-fit: cover;
+}
+
+// ---------- Badges & Discourse Tags -> Materia Bevel Badges ----------
+.badge-notification {
+  color: var(--mako-ink-yellow) !important;
+  text-shadow: var(--mako-text-shadow-sm);
+
+  &.new-posts,
+  &.unread-posts {
+    @include mako-num(9px);
+    color: #000000 !important;
+    background: var(--mako-ink-yellow) !important;
+    border: 1px solid #ffffff;
+    border-radius: 3px;
+    padding: 2px 6px;
+    text-shadow: none !important;
+  }
+
+  &.new-topic {
+    @include mako-num(9px);
+    color: #000000 !important;
+    background: var(--mako-ink-label) !important;
+    border: 1px solid #ffffff;
+    border-radius: 3px;
+    padding: 2px 6px;
+    text-shadow: none !important;
+  }
+
+  &.clicks {
+    @include mako-num(9px);
+    color: var(--mako-ink-label-hi) !important;
+    background: rgb(0 0 0 / 0.45) !important;
+    border: 1px solid rgb(56 200 232 / 0.5);
+    border-radius: 3px;
+    padding: 2px 5px;
+  }
+}
+
+.discourse-tag,
+.discourse-tag.box,
+.discourse-tag.simple,
+.discourse-tag.bullet {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px !important;
+  font-family: var(--mako-font);
+  font-size: 17px !important;
+  line-height: 1;
+  color: var(--mako-ink) !important;
+  text-shadow: var(--mako-text-shadow-sm);
+  background: linear-gradient(153deg, var(--mako-win-tl) 0%, var(--mako-win-br) 100%) !important;
+  border: 1.5px solid var(--mako-border-light) !important;
+  border-radius: 4px !important;
+  box-shadow:
+    inset 0 0 0 1px var(--mako-border-inner),
+    0 0 0 1px var(--mako-border-outer) !important;
+  text-decoration: none !important;
+
+  &::before {
+    content: "";
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    background-image: var(--mako-orb-support-url);
+    background-size: contain;
+    background-repeat: no-repeat;
+    image-rendering: pixelated;
+    flex-shrink: 0;
+  }
+
+  &:hover {
+    color: var(--mako-ink-label-hi) !important;
+    border-color: var(--mako-ink-label) !important;
+  }
+}
+
+// Category badge with pixel orb aesthetic
+.badge-category__wrapper {
+  font-family: var(--mako-font);
+  font-size: 18px;
+  line-height: 1.1;
+
+  .badge-category {
+    align-items: center;
+    gap: 6px;
+  }
+
+  .badge-category__name {
+    color: var(--mako-ink);
+    text-shadow: var(--mako-text-shadow-sm);
+  }
+}
+
+.badge-category.--style-square::before,
+.badge-category.--style-bullet::before {
+  border-radius: 50% !important;
+  width: 11px !important;
+  height: 11px !important;
+  box-shadow:
+    inset -2px -2px 2px rgb(0 0 0 / 0.55),
+    inset 2px 2px 2px rgb(255 255 255 / 0.65),
+    0 0 0 1px #0a0c18,
+    0 0 6px var(--category-badge-color, #38c8e8) !important;
+}
+
+// ---------- Stepped 3-Orb Materia Loading Spinner ----------
+.spinner {
+  width: 48px !important;
+  height: 18px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  animation: none !important;
+  background:
+    var(--mako-orb-magic-url) 0% 50% / 14px 14px no-repeat,
+    var(--mako-orb-support-url) 50% 50% / 14px 14px no-repeat,
+    var(--mako-orb-summon-url) 100% 50% / 14px 14px no-repeat !important;
+  image-rendering: pixelated;
+  filter: drop-shadow(1px 2px 0 #000000);
+
+  &.small {
+    width: 34px !important;
+    height: 12px !important;
+    background-size: 10px 10px !important;
+  }
+}
+
+// ---------- Alerts & Banners ----------
+.alert,
+.global-notice .row {
+  @include mako-window(10px 16px);
+  font-size: 20px;
+
+  &.alert-info {
+    border-color: var(--mako-ink-label);
+  }
+
+  &.alert-warning {
+    border-color: var(--mako-ink-yellow);
+    color: var(--mako-ink-yellow);
+  }
+
+  &.alert-error {
+    border-color: var(--mako-ink-red);
+    color: var(--mako-ink-red);
+  }
+
+  &.alert-success {
+    border-color: var(--mako-ink-green);
+    color: var(--mako-ink-green);
+  }
+}
+
+// ---------- Skeleton Placeholders (Recessed PSX Mako Scan) ----------
+.placeholder-animation,
+.topic-list-skeleton .topic-list-item td::after {
+  border-radius: 0;
+  border: 1px solid #101438;
+  background-color: #0c1034;
+  background-image:
+    linear-gradient(
+      110deg,
+      transparent 30%,
+      rgb(100 156 255 / 0.24) 44%,
+      rgb(164 240 255 / 0.4) 50%,
+      rgb(100 156 255 / 0.24) 56%,
+      transparent 70%
+    ),
+    linear-gradient(180deg, #070a24 0%, #141a52 100%);
+  background-size: 240% 100%, 100% 100%;
+  animation: mako-skeleton-scan 1.45s steps(14, end) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
