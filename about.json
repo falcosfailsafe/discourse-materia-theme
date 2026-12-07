@@ -1,11 +1,15 @@
 {
   "name": "Materia UI (FF7)",
   "component": false,
-  "about_url": "https://github.com/bruceblay/materia-ui",
-  "license_url": "https://opensource.org/licenses/MIT",
-  "authors": "homelab (powered by @bruceblay/materia-ui)",
+  "about_url": "https://github.com/falcosfailsafe/discourse-materia-theme",
+  "license_url": "https://github.com/falcosfailsafe/discourse-materia-theme/blob/main/LICENSE",
+  "authors": "falcosfailsafe (powered by @bruceblay/materia-ui)",
   "theme_version": "0.1.0",
   "minimum_discourse_version": "3.4.0",
+  "screenshots": [
+    "screenshots/discovery-classic.png",
+    "screenshots/topic-classic.png"
+  ],
   "assets": {
     "font-reactor7": "assets/Reactor7.woff",
     "font-mako-pixel": "assets/silkscreen-700.woff2",
